@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Stock Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>📦 Live Stock Management System</h1>
+
+    <!-- Product Input Form -->
+    <form id="stock-form">
+      <div class="form-grid">
+        <input type="text" id="product-name" placeholder="Product Name" required />
+        <input type="number" id="product-qty" placeholder="Quantity" required />
+        <input type="number" id="product-cost" placeholder="Cost Price" step="0.01" required />
+        <input type="number" id="product-sell" placeholder="Sell Price" step="0.01" required />
+        <input type="date" id="product-date" required />
+        <input type="file" id="product-image" accept="image/*" />
+      </div>
+      <div class="image-preview-container">
+        <img id="image-preview" src="https://via.placeholder.com/80" alt="Preview" />
+      </div>
+      <button type="submit" class="add-btn">➕ Add Product</button>
+    </form>
+
+    <!-- Product Table -->
+    <div class="table-responsive">
+      <table id="stock-table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Qty</th>
+            <th>Cost</th>
+            <th>Sell</th>
+            <th>Total Cost</th>
+            <th>Total Sales</th>
+            <th>Profit</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="summary">
+      <div><strong>Total Cost:</strong> <span id="total-cost">$0.00</span></div>
+      <div><strong>Total Sales:</strong> <span id="total-sales">$0.00</span></div>
+      <div><strong>Gross Profit:</strong> <span id="gross-profit">$0.00</span></div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="print-buttons">
+      <button onclick="printSection('stock-table')">🖨️ Print Stock</button>
+      <button onclick="printSummary()">📃 Print Summary</button>
+      <button onclick="generateInvoice()">📄 Export Invoice PDF</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
